@@ -11,6 +11,13 @@ const links = [
   { label: "Contact", href: "#contact" },
 ];
 
+const email = "rachelngotho9@gmail.com";
+
+const socials = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/rachaelngotho/" },
+  { label: "Behance", href: "https://www.behance.net/rachaelngotho" },
+];
+
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -70,6 +77,13 @@ export default function Navbar() {
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
+
+  // Menu content waits for the circle reveal to get going, then follows in order.
+  // On close everything leaves at once so the circle can shrink cleanly.
+  const stagger = (step: number) => ({
+    transitionDelay: menuOpen ? `${180 + step * 70}ms` : "0ms",
+  });
+  const reveal = menuOpen ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0";
 
   const onLogoClick = (event: React.MouseEvent) => {
     event.preventDefault();
@@ -153,69 +167,138 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile menu overlay. `inert` keeps its links out of the tab order while closed. */}
+      {/* Mobile menu. It grows out of the hamburger corner as a circle, then the
+          content follows in a stagger. `inert` keeps it out of the tab order while closed. */}
       <div
         id="mobile-menu"
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
         inert={!menuOpen}
-        className={`fixed inset-0 z-[100] bg-ink flex flex-col transition-opacity duration-500 ease-smooth md:hidden ${
-          menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        className={`fixed inset-0 z-[100] flex h-[100dvh] flex-col overflow-y-auto bg-ink text-white transition-[clip-path] duration-700 ease-smooth md:hidden ${
+          menuOpen
+            ? "[clip-path:circle(150%_at_calc(100%-2.25rem)_2rem)]"
+            : "pointer-events-none [clip-path:circle(0%_at_calc(100%-2.25rem)_2rem)]"
         }`}
       >
-        {/* X button — top right. Raised above the nav, whose negative top margin overlaps this row. */}
-        <div className="relative z-10 flex justify-end px-5 pt-5">
+        {/* Top bar, mirroring the header so the X lands where the hamburger was */}
+        <div className="flex h-[64px] shrink-0 items-center justify-between px-5">
+          <span
+            style={stagger(0)}
+            className={`text-lg font-bold tracking-tight transition-all duration-500 ease-smooth ${reveal}`}
+          >
+            Rachael
+          </span>
           <button
             ref={closeButtonRef}
             type="button"
             onClick={() => setMenuOpen(false)}
             aria-label="Close menu"
-            className="p-2 text-white"
+            className={`-mr-2 p-2 text-white transition-transform duration-700 ease-smooth ${
+              menuOpen ? "rotate-0" : "-rotate-90"
+            }`}
           >
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 22 22"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-              style={{ pointerEvents: "none" }}
-            >
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true" style={{ pointerEvents: "none" }}>
               <line x1="1.5" y1="1.5" x2="20.5" y2="20.5" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
               <line x1="20.5" y1="1.5" x2="1.5" y2="20.5" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
             </svg>
           </button>
         </div>
 
-        {/* Centered nav links, sliding in one after another */}
-        <nav aria-label="Mobile" className="flex-1 flex flex-col items-center justify-center gap-8 px-8 -mt-16">
-          {links.map((link, index) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              style={{ transitionDelay: menuOpen ? `${120 + index * 60}ms` : "0ms" }}
-              className={`text-white text-[32px] font-light tracking-wide hover:text-terracotta transition-all duration-500 ease-smooth ${
-                menuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
+        {/* Numbered links. Each word slides up out of a mask, and the divider draws in. */}
+        <nav aria-label="Mobile" className="flex flex-1 flex-col justify-center px-5 py-8">
+          <p
+            style={stagger(1)}
+            className={`mb-4 text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-soft transition-all duration-500 ease-smooth ${reveal}`}
+          >
+            Menu
+          </p>
+          <ul>
+            {links.map((link, index) => {
+              const isActive = active === link.href;
+              return (
+                <li key={link.label} className="relative">
+                  <Link
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={isActive ? "location" : undefined}
+                    className="group flex items-center justify-between py-4"
+                  >
+                    <span className="flex items-baseline gap-4 overflow-hidden">
+                      <span
+                        style={stagger(index + 2)}
+                        className={`text-[12px] font-medium text-terracotta transition-all duration-700 ease-smooth ${
+                          menuOpen ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"
+                        }`}
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span
+                        style={stagger(index + 2)}
+                        className={`block text-[38px] font-light leading-tight tracking-tight transition-all duration-700 ease-smooth group-hover:text-terracotta group-active:text-terracotta ${
+                          isActive ? "text-terracotta" : "text-white"
+                        } ${menuOpen ? "translate-y-0" : "translate-y-full"}`}
+                      >
+                        {link.label}
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`text-[22px] text-terracotta transition-all duration-300 ease-smooth ${
+                        isActive
+                          ? "translate-x-0 opacity-100"
+                          : "-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-active:translate-x-0 group-active:opacity-100"
+                      }`}
+                    >
+                      →
+                    </span>
+                  </Link>
+                  <span
+                    aria-hidden="true"
+                    style={stagger(index + 2)}
+                    className={`absolute inset-x-0 bottom-0 h-px origin-left bg-white/10 transition-transform duration-700 ease-smooth ${
+                      menuOpen ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
 
-          {/* Terracotta pill CTA */}
+        {/* CTA and contact details */}
+        <div
+          style={stagger(links.length + 2)}
+          className={`flex shrink-0 flex-col gap-6 px-5 pb-8 transition-all duration-700 ease-smooth ${reveal}`}
+        >
           <Link
             href="#contact"
             onClick={() => setMenuOpen(false)}
-            style={{ transitionDelay: menuOpen ? `${120 + links.length * 60}ms` : "0ms" }}
-            className={`w-full mt-2 inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-hover text-white text-base font-medium px-8 py-4 rounded-full transition-all duration-500 ease-smooth ${
-              menuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
+            className="inline-flex w-full items-center justify-center rounded-full bg-terracotta px-8 py-4 text-base font-medium text-white transition-colors hover:bg-terracotta-hover"
           >
             Let&apos;s Talk
           </Link>
-        </nav>
+          <div className="flex flex-col gap-3 border-t border-white/10 pt-6">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-soft">Get in touch</p>
+            <a href={`mailto:${email}`} className="text-[15px] text-white transition-colors hover:text-terracotta">
+              {email}
+            </a>
+            <div className="flex gap-6 text-[14px] text-ink-soft">
+              {socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-white"
+                >
+                  {social.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </>
   );
