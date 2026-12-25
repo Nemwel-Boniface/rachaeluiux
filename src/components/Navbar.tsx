@@ -164,8 +164,8 @@ export default function Navbar() {
           menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >
-        {/* X button — top right */}
-        <div className="flex justify-end px-5 pt-5">
+        {/* X button — top right. Raised above the nav, whose negative top margin overlaps this row. */}
+        <div className="relative z-10 flex justify-end px-5 pt-5">
           <button
             ref={closeButtonRef}
             type="button"
