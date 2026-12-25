@@ -205,8 +205,9 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Numbered links. Each word slides up out of a mask, and the divider draws in. */}
-        <nav aria-label="Mobile" className="flex flex-1 flex-col justify-center px-5 py-8">
+        {/* Numbered links. Each word slides up out of a mask, and the divider draws in.
+            Sizes use clamp() so the text follows the screen's width and height within sensible limits. */}
+        <nav aria-label="Mobile" className="flex flex-1 flex-col justify-center px-5 py-[clamp(1rem,4svh,2rem)]">
           <p
             style={stagger(1)}
             className={`mb-4 text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-soft transition-all duration-500 ease-smooth ${reveal}`}
@@ -222,7 +223,7 @@ export default function Navbar() {
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
                     aria-current={isActive ? "location" : undefined}
-                    className="group flex items-center justify-between py-4"
+                    className="group flex items-center justify-between py-[clamp(0.5rem,1.8svh,1rem)]"
                   >
                     <span className="flex items-baseline gap-4 overflow-hidden">
                       <span
@@ -235,7 +236,7 @@ export default function Navbar() {
                       </span>
                       <span
                         style={stagger(index + 2)}
-                        className={`block text-[38px] font-light leading-tight tracking-tight transition-all duration-700 ease-smooth group-hover:text-terracotta group-active:text-terracotta ${
+                        className={`block text-[length:clamp(1.625rem,min(8vw,6.5svh),2.5rem)] font-light leading-tight tracking-tight transition-all duration-700 ease-smooth group-hover:text-terracotta group-active:text-terracotta ${
                           isActive ? "text-terracotta" : "text-white"
                         } ${menuOpen ? "translate-y-0" : "translate-y-full"}`}
                       >
@@ -244,7 +245,7 @@ export default function Navbar() {
                     </span>
                     <span
                       aria-hidden="true"
-                      className={`text-[22px] text-terracotta transition-all duration-300 ease-smooth ${
+                      className={`text-[length:clamp(1.125rem,min(5vw,4svh),1.375rem)] text-terracotta transition-all duration-300 ease-smooth ${
                         isActive
                           ? "translate-x-0 opacity-100"
                           : "-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-active:translate-x-0 group-active:opacity-100"
@@ -269,7 +270,7 @@ export default function Navbar() {
         {/* CTA and contact details */}
         <div
           style={stagger(links.length + 2)}
-          className={`flex shrink-0 flex-col gap-6 px-5 pb-8 transition-all duration-700 ease-smooth ${reveal}`}
+          className={`flex shrink-0 flex-col gap-[clamp(1rem,3svh,1.5rem)] px-5 pb-[clamp(1.25rem,4svh,2rem)] transition-all duration-700 ease-smooth ${reveal}`}
         >
           <Link
             href="#contact"
@@ -278,7 +279,7 @@ export default function Navbar() {
           >
             Let&apos;s Talk
           </Link>
-          <div className="flex flex-col gap-3 border-t border-white/10 pt-6">
+          <div className="flex flex-col gap-3 border-t border-white/10 pt-[clamp(1rem,3svh,1.5rem)]">
             <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-soft">Get in touch</p>
             <a href={`mailto:${email}`} className="text-[15px] text-white transition-colors hover:text-terracotta">
               {email}
