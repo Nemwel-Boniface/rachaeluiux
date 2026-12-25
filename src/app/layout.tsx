@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const siteUrl = "https://rachaelngotho.netlify.app/";
-const ogImage = `${siteUrl}/images/Rachael-hero-image.png`;
+const siteUrl = "https://rachaelngotho.netlify.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -57,14 +56,6 @@ export const metadata: Metadata = {
     title: "Rachael Ngotho - UI/UX & Product Designer",
     description:
       "Designing thoughtful digital experiences that solve real problems. Product strategy, UX research, and interface design.",
-    images: [
-      {
-        url: ogImage,
-        width: 1200,
-        height: 630,
-        alt: "Rachael Ngotho - UI/UX & Product Designer",
-      },
-    ],
   },
 
   twitter: {
@@ -72,7 +63,6 @@ export const metadata: Metadata = {
     title: "Rachael Ngotho - UI/UX & Product Designer",
     description:
       "Designing thoughtful digital experiences that solve real problems. Product strategy, UX research, and interface design.",
-    images: [ogImage],
     creator: "@rachaelngotho",
   },
 
@@ -92,14 +82,22 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#EDEAE4",
+};
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Lets CSS hide scroll-reveal content only when JavaScript is running. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body className="text-ink">{children}</body>
     </html>
   );
 }

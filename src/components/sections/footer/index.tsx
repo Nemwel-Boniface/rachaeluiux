@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Reveal from "@/components/ui/Reveal";
 
 const currentYear = new Date().getFullYear();
 
@@ -59,18 +60,18 @@ const contacts = [
 
 export default function Footer() {
   return (
-    <footer id="contact" className="bg-[#EDEAE4]">
+    <footer id="contact" className="bg-sand">
 
       {/* Main CTA block */}
-      <div className="px-5 md:px-8 pt-20 pb-16 md:pt-24 md:pb-20 flex flex-col items-center text-center gap-8">
+      <Reveal className="px-5 md:px-8 pt-20 pb-16 md:pt-24 md:pb-20 flex flex-col items-center text-center gap-8">
 
         {/* Headline */}
-        <h2 className="text-[40px] md:text-[72px] lg:text-[80px] font-semibold text-[#1a1a1a] tracking-tight leading-[1.05] max-w-4xl">
+        <h2 className="text-[40px] md:text-[72px] lg:text-[80px] font-semibold text-ink tracking-tight leading-[1.05] max-w-4xl">
           Let&apos;s build something meaningful
         </h2>
 
         {/* Subtitle */}
-        <p className="text-[15px] md:text-[17px] text-[#5a5652] leading-relaxed max-w-lg">
+        <p className="text-[15px] md:text-[17px] text-ink-muted leading-relaxed max-w-lg">
           Whether you&apos;re launching a new product or improving an existing one,
           I&apos;d love to hear about it.
         </p>
@@ -78,7 +79,7 @@ export default function Footer() {
         {/* CTA button */}
         <Link
           href="mailto:rachelngotho9@gmail.com"
-          className="w-full max-w-xs md:w-auto inline-flex items-center justify-center bg-[#C4714A] hover:bg-[#b5603a] text-white text-[16px] font-medium px-10 py-4 rounded-xl transition-colors"
+          className="w-full max-w-xs md:w-auto inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-hover text-white text-[16px] font-medium px-10 py-4 rounded-xl transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-14px_rgba(196,113,74,0.7)]"
         >
           Schedule a Conversation
         </Link>
@@ -91,28 +92,29 @@ export default function Footer() {
               href={contact.href}
               target={contact.id !== "email" ? "_blank" : undefined}
               rel={contact.id !== "email" ? "noopener noreferrer" : undefined}
-              className="flex items-center gap-2.5 text-[15px] text-[#1a1a1a] hover:text-[#C4714A] transition-colors"
+              className="flex items-center gap-2.5 text-[15px] text-ink hover:text-terracotta transition-colors"
             >
               {contact.icon}
               <span>{contact.label}</span>
+              {contact.id !== "email" && <span className="sr-only">(opens in a new tab)</span>}
             </Link>
           ))}
         </div>
-      </div>
+      </Reveal>
 
       {/* Bottom bar */}
-      <div className="border-t border-[#d4cfc9] px-5 md:px-8 py-5">
-        <div className="max-w-[1400px] mx-auto flex items-center justify-between">
-          <p className="text-[13px] text-[#7a7672]">
+      <div className="border-t border-stone-line px-5 md:px-8 py-5">
+        <div className="max-w-[1400px] mx-auto flex flex-col gap-2 text-center md:flex-row md:items-center md:justify-between md:text-left">
+          <p className="text-[13px] text-ink-subtle">
             © {currentYear} · All rights reserved
           </p>
-          <p className="text-[13px] text-[#7a7672]">
+          <p className="text-[13px] text-ink-subtle">
             Designed by{" "}
             <Link
               href="https://www.linkedin.com/in/rachaelngotho/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#C4714A] transition-colors"
+              className="hover:text-terracotta transition-colors"
             >
               Rachael
             </Link>
@@ -121,7 +123,7 @@ export default function Footer() {
               href="https://www.linkedin.com/in/nemwel-nyandoro/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#C4714A] transition-colors"
+              className="hover:text-terracotta transition-colors"
             >
               Nemwel
             </Link>

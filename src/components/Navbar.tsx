@@ -1,87 +1,173 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { scrollToTop } from "@/components/ui/BackToTop";
+
+const links = [
+  { label: "Work", href: "#work" },
+  { label: "Expertise", href: "#expertise" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
+];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
+  const openButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
+  // Lock page scroll and handle focus and Escape while the mobile menu is open.
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!menuOpen) return;
+
+    const openButton = openButtonRef.current;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+
     return () => {
       document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKeyDown);
+      openButton?.focus();
     };
   }, [menuOpen]);
 
-  const links = [
-    { label: "Work", href: "#work" },
-    { label: "Expertise", href: "#expertise" },
-    { label: "About", href: "#about" },
-    { label: "Contact", href: "#contact" },
-  ];
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Highlight the link for the section in the middle of the viewport.
+  useEffect(() => {
+    const sections = links
+      .map((link) => document.querySelector<HTMLElement>(link.href))
+      .filter((section): section is HTMLElement => section !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = `#${entry.target.id}`;
+          if (entry.isIntersecting) {
+            setActive(id);
+          } else {
+            setActive((current) => (current === id ? "" : current));
+          }
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const onLogoClick = (event: React.MouseEvent) => {
+    event.preventDefault();
+    setActive("");
+    scrollToTop();
+  };
 
   return (
     <>
-      <header className="bg-white w-full">
+      <header
+        className={`sticky top-0 z-50 w-full bg-white transition-shadow duration-300 ease-smooth ${
+          scrolled ? "shadow-[0_1px_0_rgba(26,26,26,0.06),0_8px_24px_-12px_rgba(26,26,26,0.18)]" : ""
+        }`}
+      >
         <div className="max-w-[1400px] mx-auto px-5 md:px-8 h-[64px] md:h-[72px] flex items-center justify-between">
-          {/* Logo */}
+          {/* Logo — scrolls back to the top, with a hint once scrolled down */}
           <Link
             href="/"
-            className="text-[#1a1a1a] text-lg md:text-xl font-bold tracking-tight"
+            onClick={onLogoClick}
+            aria-label={scrolled ? "Rachael, back to top" : "Rachael, home"}
+            className="group relative text-ink text-lg md:text-xl font-bold tracking-tight"
           >
             Rachael
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute left-0 top-full mt-2 hidden items-center gap-1 whitespace-nowrap rounded-full bg-ink px-3 py-1.5 text-[12px] font-medium tracking-normal text-white opacity-0 -translate-y-1 transition-all duration-300 ease-smooth md:flex ${
+                scrolled ? "group-hover:translate-y-0 group-hover:opacity-100" : ""
+              }`}
+            >
+              ↑ Back to top
+            </span>
           </Link>
 
           {/* Desktop nav links */}
-          <nav className="hidden md:flex items-center gap-10">
-            {links.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="text-[15px] text-[#3a3a3a] hover:text-black transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
+          <nav aria-label="Main" className="hidden md:flex items-center gap-10">
+            {links.map((link) => {
+              const isActive = active === link.href;
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`group relative py-1 text-[15px] transition-colors duration-300 hover:text-black ${
+                    isActive ? "text-black" : "text-ink-nav"
+                  }`}
+                >
+                  {link.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-0 -bottom-0.5 h-[2px] origin-left rounded-full bg-terracotta transition-transform duration-300 ease-smooth ${
+                      isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                  />
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Desktop CTA */}
           <Link
             href="#contact"
-            className="hidden md:inline-flex items-center justify-center bg-[#1a1a1a] hover:bg-black text-white text-[15px] font-medium px-6 py-2.5 rounded-full transition-colors"
+            className="hidden md:inline-flex items-center justify-center bg-ink hover:bg-black text-white text-[15px] font-medium px-6 py-2.5 rounded-full transition-all duration-300 ease-smooth hover:-translate-y-0.5"
           >
             Let&apos;s Talk
           </Link>
 
           {/* Mobile hamburger — three lines, last one shorter */}
           <button
+            ref={openButtonRef}
             type="button"
             className="md:hidden flex flex-col gap-[5px] p-2 -mr-2"
             onClick={() => setMenuOpen(true)}
             aria-label="Open menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
           >
-            <span className="block w-6 h-[1.5px] bg-[#1a1a1a]" />
-            <span className="block w-6 h-[1.5px] bg-[#1a1a1a]" />
-            <span className="block w-4 h-[1.5px] bg-[#1a1a1a] self-end" />
+            <span className="block w-6 h-[1.5px] bg-ink" />
+            <span className="block w-6 h-[1.5px] bg-ink" />
+            <span className="block w-4 h-[1.5px] bg-ink self-end" />
           </button>
         </div>
       </header>
 
-      {/* Mobile menu overlay */}
+      {/* Mobile menu overlay. `inert` keeps its links out of the tab order while closed. */}
       <div
-        className={`fixed inset-0 z-[100] bg-[#1a1a1a] flex flex-col transition-opacity duration-300 md:hidden ${
-          menuOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
+        id="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        inert={!menuOpen}
+        className={`fixed inset-0 z-[100] bg-ink flex flex-col transition-opacity duration-500 ease-smooth md:hidden ${
+          menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >
         {/* X button — top right */}
         <div className="flex justify-end px-5 pt-5">
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={() => setMenuOpen(false)}
             aria-label="Close menu"
@@ -93,38 +179,26 @@ export default function Navbar() {
               viewBox="0 0 22 22"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
               style={{ pointerEvents: "none" }}
             >
-              <line
-                x1="1.5"
-                y1="1.5"
-                x2="20.5"
-                y2="20.5"
-                stroke="white"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-              />
-              <line
-                x1="20.5"
-                y1="1.5"
-                x2="1.5"
-                y2="20.5"
-                stroke="white"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-              />
+              <line x1="1.5" y1="1.5" x2="20.5" y2="20.5" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
+              <line x1="20.5" y1="1.5" x2="1.5" y2="20.5" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
             </svg>
           </button>
         </div>
 
-        {/* Centered nav links */}
-        <nav className="flex-1 flex flex-col items-center justify-center gap-8 px-8 -mt-16">
-          {links.map((link) => (
+        {/* Centered nav links, sliding in one after another */}
+        <nav aria-label="Mobile" className="flex-1 flex flex-col items-center justify-center gap-8 px-8 -mt-16">
+          {links.map((link, index) => (
             <Link
               key={link.label}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="text-white text-[32px] font-light tracking-wide hover:text-[#C4714A] transition-colors"
+              style={{ transitionDelay: menuOpen ? `${120 + index * 60}ms` : "0ms" }}
+              className={`text-white text-[32px] font-light tracking-wide hover:text-terracotta transition-all duration-500 ease-smooth ${
+                menuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
             >
               {link.label}
             </Link>
@@ -134,7 +208,10 @@ export default function Navbar() {
           <Link
             href="#contact"
             onClick={() => setMenuOpen(false)}
-            className="w-full mt-2 inline-flex items-center justify-center bg-[#C4714A] hover:bg-[#b5603a] text-white text-base font-medium px-8 py-4 rounded-full transition-colors"
+            style={{ transitionDelay: menuOpen ? `${120 + links.length * 60}ms` : "0ms" }}
+            className={`w-full mt-2 inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-hover text-white text-base font-medium px-8 py-4 rounded-full transition-all duration-500 ease-smooth ${
+              menuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
           >
             Let&apos;s Talk
           </Link>
