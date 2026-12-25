@@ -50,18 +50,21 @@ rachaeluiux/
 
 ## Tech Stack
 
-- **Framework** — [Next.js 14](https://nextjs.org/) (App Router)
+- **Framework** — [Next.js 15](https://nextjs.org/) (App Router) with React 19
 - **Language** — TypeScript
 - **Styling** — Tailwind CSS
 - **Linting** — ESLint
+- **CI** — GitHub Actions runs typecheck, lint, build and `npm audit` on every push and pull request
 
 ---
 
 ## Getting Started
 
+Requires Node 22.
+
 ```bash
 # Install dependencies
-npm install
+npm ci
 
 # Start the development server
 npm run dev
@@ -78,6 +81,11 @@ npm start
 ```
 
 ---
+
+## Design notes
+
+- The palette lives in `tailwind.config.ts` as named colours (`ink`, `terracotta`, `sand`, `stone`). Use those instead of raw hex values.
+- Motion uses one easing curve (`ease-smooth`). Wrap content in `components/ui/Reveal` to fade it in on scroll; all animation is switched off for visitors who prefer reduced motion.
 
 ## Design
 
