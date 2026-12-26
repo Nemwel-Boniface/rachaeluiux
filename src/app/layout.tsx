@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import ServiceWorker from "@/components/ServiceWorker";
 
 const siteUrl = "https://rachaelngotho.netlify.app";
 
@@ -80,10 +81,18 @@ export const metadata: Metadata = {
   alternates: {
     canonical: siteUrl,
   },
+
+  // Home screen app on iPhone: full screen, with its own name under the icon.
+  appleWebApp: {
+    capable: true,
+    title: "Rachael",
+    statusBarStyle: "default",
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#EDEAE4",
+  // Matches the white header, so the phone's status bar blends into it.
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -97,7 +106,10 @@ export default function RootLayout({
         {/* Lets CSS hide scroll-reveal content only when JavaScript is running. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body className="text-ink">{children}</body>
+      <body className="text-ink">
+        {children}
+        <ServiceWorker />
+      </body>
     </html>
   );
 }
