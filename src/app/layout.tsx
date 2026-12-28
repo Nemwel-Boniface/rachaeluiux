@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import "./globals.css";
 import ServiceWorker from "@/components/ServiceWorker";
 
 const siteUrl = "https://rachaelngotho.netlify.app";
@@ -78,8 +77,9 @@ export const metadata: Metadata = {
     },
   },
 
+  // Each page sets its own canonical URL; this one is the homepage's.
   alternates: {
-    canonical: siteUrl,
+    canonical: "/",
   },
 
   // Home screen app on iPhone: full screen, with its own name under the icon.
@@ -91,8 +91,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // Matches the white header, so the phone's status bar blends into it.
-  themeColor: "#ffffff",
+  // Matches the header, so the phone's status bar blends into it.
+  themeColor: "#fbf8f4",
+  // Lets the page use the full screen on phones with a notch; the styles pad for the safe areas.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -102,11 +104,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        {/* Lets CSS hide scroll-reveal content only when JavaScript is running. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
-      <body className="text-ink">
+      {/* Each page brings its own stylesheet (home.css, eventsi.css), so nothing is styled here. */}
+      <body>
         {children}
         <ServiceWorker />
       </body>
