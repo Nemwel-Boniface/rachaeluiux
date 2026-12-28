@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 // The video plays while a mouse is over the card, or while at least half of it is on screen.
-// The still image sits on top until the video is actually playing.
+// The still image sits on top until the video is actually playing. Phones and tablets get a
+// lighter 960px copy, and the video starts buffering a screen before it scrolls into view.
 export default function ProjectMedia() {
   const media = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -16,6 +17,7 @@ export default function ProjectMedia() {
     if (!box || !vid || !card) return;
 
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    vid.src = matchMedia("(max-width: 820px)").matches ? "/media/eventsi-show-mobile.mp4" : "/media/eventsi-show.mp4";
     let hover = false;
     let seen = false;
     const sync = () => {
@@ -53,8 +55,21 @@ export default function ProjectMedia() {
     );
     io.observe(box);
 
+    const near = new IntersectionObserver(
+      (es) => {
+        if (!es[0].isIntersecting) return;
+        near.disconnect();
+        vid.preload = "auto";
+        vid.load();
+        sync();
+      },
+      { rootMargin: "100% 0px" }
+    );
+    near.observe(box);
+
     return () => {
       io.disconnect();
+      near.disconnect();
       vid.removeEventListener("playing", playing);
       card.removeEventListener("pointerenter", enter as EventListener);
       card.removeEventListener("pointerleave", leave as EventListener);
@@ -71,7 +86,6 @@ export default function ProjectMedia() {
           loop
           playsInline
           preload="metadata"
-          src="/media/eventsi-show.mp4"
           aria-label="Video of the Eventsi dashboard in use"
         />
         <div className="still">
