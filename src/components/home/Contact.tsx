@@ -1,4 +1,4 @@
-import { EMAIL, LINKEDIN, BEHANCE } from "@/data/contact";
+import { EMAIL, LINKEDIN, BEHANCE, CALENDLY } from "@/data/contact";
 
 export default function Contact() {
   return (
@@ -11,7 +11,7 @@ export default function Contact() {
           Whether you&apos;re launching a new product or improving an existing one, I&apos;d love to hear about it.
         </p>
         <div className="acts">
-          <a className="btn" data-mail href={`mailto:${EMAIL}`}>
+          <a className="btn" href={CALENDLY} target="_blank" rel="noopener">
             Schedule a Conversation
           </a>
         </div>

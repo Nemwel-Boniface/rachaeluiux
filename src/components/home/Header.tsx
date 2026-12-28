@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Logo from "@/components/Logo";
-import { EMAIL, LINKEDIN, BEHANCE } from "@/data/contact";
+import { EMAIL, LINKEDIN, BEHANCE, CALENDLY } from "@/data/contact";
 
 const LINKS = [
   { href: "#work", label: "Work" },
@@ -131,7 +131,7 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <a className="talk" href="#contact" onClick={go}>
+          <a className="talk" href={CALENDLY} target="_blank" rel="noopener">
             Let&rsquo;s Talk
           </a>
           <div className="touch">
