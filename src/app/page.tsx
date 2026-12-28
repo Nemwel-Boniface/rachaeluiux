@@ -1,29 +1,32 @@
-import Navbar from "@/components/Navbar";
-import Landing from "@/components/sections/landing";
-import FeaturedProjects from "@/components/sections/featured-projects";
-import AreasOfFocus from "@/components/sections/areas-of-focus";
-import DesigningWithPurpose from "@/components/sections/design-with-purpose";
-import Footer from "@/components/sections/footer";
-import BackToTop from "@/components/ui/BackToTop";
+import "./home.css";
+import Intro, { introScript } from "@/components/home/Intro";
+import Header from "@/components/home/Header";
+import Hero from "@/components/home/Hero";
+import Project from "@/components/home/Project";
+import Focus from "@/components/home/Focus";
+import Purpose from "@/components/home/Purpose";
+import Contact from "@/components/home/Contact";
+import Footer from "@/components/home/Footer";
+import HomeEffects from "@/components/home/HomeEffects";
 
 export default function Home() {
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-ink focus:px-5 focus:py-2.5 focus:text-white"
-      >
+      <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      <a className="skip" href="#main">
         Skip to content
       </a>
-      <Navbar />
+      <Intro />
+      <Header />
       <main id="main">
-        <Landing />
-        <FeaturedProjects />
-        <AreasOfFocus />
-        <DesigningWithPurpose />
+        <Hero />
+        <Project />
+        <Focus />
+        <Purpose />
+        <Contact />
       </main>
       <Footer />
-      <BackToTop />
+      <HomeEffects />
     </>
   );
 }
