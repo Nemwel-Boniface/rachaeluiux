@@ -2,10 +2,11 @@
 
 import { useEffect, useRef } from "react";
 
-// Runs before paint, so the intro covers the page from the first frame. It is skipped
-// for reduced motion and for links straight to a section (a #hash in the URL).
+// Runs before paint, so the intro covers the page from the first frame. It is skipped for
+// links straight to a section (a #hash in the URL). With reduced motion it still opens the
+// site, but fades out instead of flying into the logo.
 export const introScript =
-  "if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash)document.documentElement.classList.add('intro','hi')";
+  "if(!location.hash){var c=document.documentElement.classList;c.add('intro','hi');if(matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('calm')}";
 
 // "Hello, I'm Rachael" on terracotta. The name then flies into the header logo.
 export default function Intro() {
@@ -27,6 +28,11 @@ export default function Intro() {
     const fly = () => {
       if (done) return;
       done = true;
+      if (root.classList.contains("calm")) {
+        el.classList.add("fade");
+        timers.push(window.setTimeout(end, 600));
+        return;
+      }
       const logo = document.querySelector("header .logo svg");
       nm.style.animation = "none";
       const a = nm.getBoundingClientRect();
