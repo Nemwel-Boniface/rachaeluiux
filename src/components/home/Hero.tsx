@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { CALENDLY } from "@/data/contact";
 
 const LINE = "Designing thoughtful digital experiences that";
 const ACCENT = "solve real problems.";
@@ -40,7 +41,7 @@ export default function Hero() {
         <a className="btn" href="#work">
           View My Work
         </a>
-        <a className="go" href="#contact">
+        <a className="go" href={CALENDLY} target="_blank" rel="noopener">
           Let&apos;s Talk
         </a>
       </div>
