@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Image from "next/image";
-import Logo from "@/components/Logo";
 import Card from "@/components/eventsi/Card";
 import Chrome from "@/components/eventsi/Chrome";
 import CountUp from "@/components/eventsi/CountUp";
@@ -25,18 +24,18 @@ const dmSans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Eventsi design story",
+  title: "Eventsi case study",
   description: LEDE,
   alternates: { canonical: "/work/eventsi" },
   openGraph: {
     type: "article",
-    title: "Eventsi design story",
+    title: "Eventsi case study",
     description: LEDE,
     url: "/work/eventsi",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Eventsi design story",
+    title: "Eventsi case study",
     description: LEDE,
   },
 };
@@ -54,9 +53,11 @@ export default function EventsiPage() {
       <header className="s hero" id="overview">
         {/* Plain <a>, not next/link: a full page load keeps this page's unscoped CSS apart from the homepage's. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a className="home" href="/" aria-label="Back to Rachael Ngotho's portfolio">
-          <Logo />
-          Rachael Ngotho
+        <a className="home" href="/">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M19 12H5M11 18l-6-6 6-6" />
+          </svg>
+          Back to portfolio
         </a>
         <Kinetic as="h1" text="Eventsi" />
         <p className="lede">{LEDE}</p>

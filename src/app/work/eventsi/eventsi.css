@@ -24,7 +24,8 @@ nav a.on{background:var(--lime);color:var(--dark)}
 @keyframes rise{from{transform:translateY(60px) scale(.96);opacity:.2}}
 /* way back to the homepage (not in the export; drawn in its visual language) */
 .home{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--paper);margin-bottom:clamp(28px,5vh,56px);text-decoration:none;transition:color .25s}
-.home svg{width:34px;height:34px;flex:none}
+.home svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s}
+.home:hover svg{translate:-3px 0}
 .home:hover{color:var(--lime)}
 .bye .btn{background:var(--lime);color:var(--dark);margin-top:32px;display:inline-block;text-decoration:none}
 /* kinetic type */

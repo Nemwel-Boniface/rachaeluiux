@@ -32,6 +32,8 @@ html.intro #intro{display:grid}html.intro #intro.done{display:none}
 #intro.fly #curtain{clip-path:inset(0 0 100% 0)}#intro.fly .gone{opacity:0;transition:opacity .3s}
 #intro.fly #nm{color:var(--ink);opacity:0;transition:transform .95s var(--ease),color .5s .3s,opacity .3s .6s}
 html.hi .logo svg{opacity:0}
+/* Reduced motion: no movement, the intro just fades (beats the kill switch at the end of the file). */
+html.calm #intro.fade{opacity:0;transition:opacity .6s!important}
 /* hero */
 .hero{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px);max-height:700px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:clamp(22px,4vh,36px);padding-block:32px 24px}
 .who{display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -102,7 +104,16 @@ footer a{transition:color .3s}footer a:hover{color:var(--terra-d)}
 #burger{display:none;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:7px}
 #burger i{display:block;width:24px;height:1.5px;background:var(--ink)}
 #menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#1c1c1c;color:#fff;overflow:auto;overscroll-behavior:contain}
-#menu[open]{animation:menu .35s var(--out)}@keyframes menu{from{opacity:0;translate:0 -12px}}
+/* Menu open and close: a circle grows out of the burger (--cx/--cy, set on open), the contents
+   follow in order (--s), and the link dividers draw in. On close everything leaves at once. */
+#menu{--grow:cubic-bezier(.22,1,.36,1);clip-path:circle(0% at var(--cx,calc(100% - 32px)) var(--cy,32px));transition:clip-path .7s var(--grow)}
+#menu.on{clip-path:circle(150% at var(--cx,calc(100% - 32px)) var(--cy,32px))}
+#menu::backdrop{background:transparent}
+#menu .name,#menu .in>.cap,#menu .talk,#menu .touch{opacity:0;translate:0 12px;transition:opacity .5s var(--grow),translate .5s var(--grow)}
+#menu li a{overflow:hidden}#menu li a span{display:block;translate:0 100%;transition:translate .7s var(--grow)}
+#menu li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#ffffff1f;transform-origin:left;scale:0 1;transition:scale .7s var(--grow)}
+#menu.on .name,#menu.on .in>.cap,#menu.on .talk,#menu.on .touch,#menu.on li a span,#menu.on li::after{opacity:1;translate:0 0;scale:1 1;transition-delay:calc(180ms + var(--s,0)*70ms)}
+#shut{rotate:-90deg;transition:rotate .7s var(--grow)}#menu.on #shut{rotate:0deg}
 #menu .in{padding:env(safe-area-inset-top,0px) max(24px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px))}
 #menu a{color:inherit;text-decoration:none}
 #menu .top{display:flex;justify-content:space-between;align-items:center;min-height:64px}
@@ -110,7 +121,7 @@ footer a{transition:color .3s}footer a:hover{color:var(--terra-d)}
 #shut{position:relative;width:44px;height:44px;margin-right:-11px;border:0;background:none;cursor:pointer}
 #shut::before,#shut::after{content:"";position:absolute;left:10px;top:21px;width:24px;height:1.5px;background:#fff;rotate:45deg}#shut::after{rotate:-45deg}
 #menu .cap{margin:24px 0 10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8d8a86}
-#menu ul{list-style:none;margin:0;padding:0}#menu li{border-bottom:1px solid #ffffff1f}
+#menu ul{list-style:none;margin:0;padding:0}#menu li{position:relative}
 #menu li a{display:block;padding-block:clamp(12px,2.4vh,20px);font-size:clamp(32px,10vw,40px);font-weight:300;letter-spacing:-.02em;line-height:1.2}
 #menu .talk{display:block;margin-top:32px;padding:18px;border-radius:99px;background:#c4704b;color:#fff;text-align:center;font-weight:600;font-size:17px}
 #menu .touch{margin-top:32px;border-top:1px solid #ffffff1f;font-size:16px}
@@ -118,4 +129,8 @@ footer a{transition:color .3s}footer a:hover{color:var(--terra-d)}
 #menu .touch p:last-child{display:flex;gap:24px;margin:6px 0 0;color:#a5a29e}#menu .touch p:last-child a{padding-block:8px}
 @media(max-width:700px){header nav{display:none}#burger{display:flex}}
 @media(max-width:700px){section{padding-block:40px}#work{padding-top:24px}#work h2,#expertise h2{margin-bottom:20px}#expertise{padding-bottom:16px}#about{padding-top:28px}.why .pin{gap:16px}.cta .lead{margin-top:14px}}
+/* Rachael's corrections to the export: tighter gaps between sections on desktop, and on phones
+   the contact heading is as big as the hero heading, so it is allowed to wrap. */
+@media(min-width:821px){section{padding-block:clamp(48px,4.4vw,64px)}}
+@media(max-width:700px){.cta h2{font-size:clamp(40px,10.4vw,72px);line-height:1.07;letter-spacing:-.042em}.cta h2 span{white-space:normal}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.fc{position:static}}
