@@ -118,4 +118,8 @@ footer a{transition:color .3s}footer a:hover{color:var(--terra-d)}
 #menu .touch p:last-child{display:flex;gap:24px;margin:6px 0 0;color:#a5a29e}#menu .touch p:last-child a{padding-block:8px}
 @media(max-width:700px){header nav{display:none}#burger{display:flex}}
 @media(max-width:700px){section{padding-block:40px}#work{padding-top:24px}#work h2,#expertise h2{margin-bottom:20px}#expertise{padding-bottom:16px}#about{padding-top:28px}.why .pin{gap:16px}.cta .lead{margin-top:14px}}
+/* Rachael's corrections to the export: tighter gaps between sections on desktop, and on phones
+   the contact heading is as big as the hero heading, so it is allowed to wrap. */
+@media(min-width:821px){section{padding-block:clamp(48px,4.4vw,64px)}}
+@media(max-width:700px){.cta h2{font-size:clamp(40px,10.4vw,72px);line-height:1.07;letter-spacing:-.042em}.cta h2 span{white-space:normal}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.fc{position:static}}
